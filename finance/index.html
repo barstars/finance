@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="text/svg" href="https://static.cdn-kaspi.kz/kkz/main/ico/favicon/favicon.svg">
+    <title>Kaspi магазин калькулятор</title>
+    <script src="get_information.js"></script>
+    <script src="calculate.js"></script>
+    <script src="setOption.js"></script>
+    <script src="other_expenses.js"></script>
+    <link rel="stylesheet" type="text/css" href="kaspi.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Kaspi магазин калькулятор</h2>
+        <!-- Себестоимость -->
+        <div class="div-input">
+            <label>Себестоимость (KZT):</label>
+            <input class="input" type="number" id="cost_price" oninput="calculateProfit()" placeholder="0">
+        </div>
+        <!-- Продажа -->
+        <div class="div-input">
+            <label>Продажа (KZT):</label>
+            <input class="input" type="number" id="sale" placeholder="0" oninput="calculateProfit()">
+        </div>
+        <!-- Комиссия за Каспий -->
+        <div class="div-input">
+            <p>
+            <label>Выберите категорию:</label>
+            <select id="category" onchange="subCategorySet()"></select>
+            </p>
+
+            <p>
+            <label>Выберите подкатегорию:</label>
+            <select id="subcategory" onchange="productType()"></select>
+            </p>
+
+            <p>
+            <label>Выберите тип товара</label>
+            <select id="product-type"></select>
+            </p>
+        </div>
+        <!-- Налог -->
+        <div class="div-input">
+            <label>Налог (%):</label>
+            <input class="input" type="number" id="tax" placeholder="3%" oninput="calculateProfit()" value="3">
+        </div>
+        <!-- Дополнительный расходы -->
+        <div class="my-div-input">
+            <label><h4>Свой расходы:</h4></label>
+            <div id="other-expenses"></div>
+            <div>
+                <input class="my-input" type="text" id="expense_title" placeholder="Введите названия расхода">
+                <button class="my-button" onclick="createNewExpense()">+</button>
+            </div>
+        </div>
+        <!-- Прибыль -->
+        <div class="div-input">
+            <label>Прибыль (KZT):</label>
+            <input class="input" type="number" id="profit" value="0" oninput="calculateSale()">
+        </div>
+        <div>
+            <p style="margin-bottom: 11px;">Стоимость доставки для продавца зависит от цены и веса заказа.</p>
+            <p>
+                <strong>Доставка Kaspi</strong>
+            </p>
+            <table border="1" cellspacing="0" >
+                <tbody>
+                    <tr>
+                        <td rowspan="2">
+                            <p>
+                                <strong>Вес заказа </strong>
+                            </p>
+                        </td>
+                        <td colspan="2">
+                            <p style="text-align: center;">
+                                <strong>Стоимость доставки в тенге &nbsp;(без НДС)</strong>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p style="text-align: right;">по городу</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">по Казахстану</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <p style="text-align: center;">Сумма заказа от 5 000 до 15 &nbsp;000 тенге</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>Независимо от веса</p>
+                        </td>
+                        <td style="background-color: white; text-align: right;">699 тг</td>
+                        <td>
+                            <p style="text-align: right;">799 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <p style="text-align: center;">Сумма заказа больше 15 &nbsp;000 тенге</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>до 5 кг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">799 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">1 299 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>5-15 кг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">999 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">1 699 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>15-50 кг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">2 299 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">3 599 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>свыше 50 кг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">3 999 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">6 499 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>Легковые шины (до 25 кг за 1 колесо)</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">699 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">799 тг</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>
+                                <span style="background: white;">Грузовые шины (свыше 25 кг за &nbsp;</span>
+                                1 колесо)
+                            </p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">3 999 тг</p>
+                        </td>
+                        <td>
+                            <p style="text-align: right;">5 699 тг</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-bottom: 11px;">&nbsp;</p>
+        <div>
+            <p>
+                <strong>Express-доставка</strong>
+            </p>
+            <div>
+                <table border="1" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <p>
+                                    <strong>Вес заказа</strong>
+                                </p>
+                            </td>
+                            <td style="width: 237px; height: 41px;">
+                                <p>
+                                    <strong>
+                                        Стоимость доставки<br>(без НДС)
+                                    </strong>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>
+                                    <strong>Сумма заказа до 5 000 тенге</strong>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>Независимо от веса</p>
+                            </td>
+                            <td style="width: 237px; height: 41px;">
+                                <p>бесплатно</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>
+                                    <strong>Сумма заказа &nbsp;от 5 000 до 15 000 тенге</strong>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>Независимо от веса</p>
+                            </td>
+                            <td>
+                                <p>799 тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>
+                                    <strong>
+                                        <span>Сумма заказа &nbsp;</span>
+                                        больше 15 000 тенге
+                                    </strong>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>до 5 кг</p>
+                            </td>
+                            <td>
+                                <p>1 499 тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>5–15 кг</p>
+                            </td>
+                            <td>
+                                <p>1 499 &nbsp;тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>15–50 кг</p>
+                            </td>
+                            <td>
+                                <p>2 999 тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>свыше 50 кг</p>
+                            </td>
+                            <td>
+                                <p>5 599 тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>Легковые шины (до 25 кг за &nbsp;1 колесо)</p>
+                            </td>
+                            <td>
+                                <p>799 тенге</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p>Грузовые шины (свыше 25 кг за &nbsp;1 колесо)</p>
+                            </td>
+                            <td>
+                                <p>5 599 тенге</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Если покупатель заказал несколько товаров, и они находятся на разных складах, Express-доставка каждого будет платной.</p>
+                <p>Стоимость доставки списывается со счета Kaspi Pay 1 раз в день за все заказы.</p>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        getCategoryes();
+    </script>
+</body>
+</html>

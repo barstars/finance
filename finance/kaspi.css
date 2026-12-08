@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+    background: #f4f4f4;
+}
+input, button, select {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.input {
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 10px;
+    
+}
+.div-input{
+    padding: 10px;
+    margin-top: 10px;
+}
+.my-button{
+    width: 40px;
+    height: 40px;
+    background: #218838;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+}
+.my-input{
+    height: 36px;
+    margin-left: 4px;
+    width: 270px;
+}
